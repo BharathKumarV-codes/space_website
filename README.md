@@ -14,7 +14,6 @@ This is a **client-side web project** themed around space. It includes:
 ## Features
 - Form validation on **Sign-in** and **Login** pages.
 - User-friendly layout with **space-themed design**.
-- Responsive design suitable for desktop and mobile.
 
 ---
 
