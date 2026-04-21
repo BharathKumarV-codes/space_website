@@ -20,6 +20,9 @@ body{
     height: 100%;
     width: 100%;
     position: relative;
+    overflow: hidden;
+    z-index: -1;
+    transform: scale(1.05);
 }
 .container{
     height: 400px;
@@ -159,9 +162,10 @@ input:focus {
                     <input type="email" id="email" placeholder="Enter your email" required>
                 </div>
 
-                <div class="input-group">
+                <div class="input-group" style="position: relative;">
                     <label>Password</label>
                     <input type="password" id="password" placeholder="Enter your password" required>
+                    <span id="togglePassword" style="position: absolute; right: 15px; top: 50%;  cursor: pointer; color: gray; font-size: 18px;">👁️</span>
                 </div>
 
                 <div class="extra-options">
@@ -209,6 +213,22 @@ loginForm.addEventListener("submit", function(e) {
     alert("Invalid email or password!")
   }
 })
+
+
+    const password = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", () => {
+    if (password.type === "password") {
+        password.type = "text";
+        togglePassword.innerText = "⚠️";
+    } else {
+        password.style="password";
+        password.type = "password";
+        togglePassword.innerText = "👁️";
+    }
+});
+
 </script>
 </body>
 </html>

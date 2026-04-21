@@ -20,6 +20,8 @@ body{
     height: 100%;
     width: 100%;
     position: relative;
+    z-index: -1;
+    transform: scale(1.05);
 }
 .container{
     height: 400px;
@@ -156,9 +158,10 @@ p{
           <input type="email" id="email" placeholder="Enter your email" required>
         </div>
 
-        <div class="input-group">
+        <div class="input-group" style="position: relative;">
           <label>Password</label>
           <input type="password" id="password" placeholder="Create a password" required>
+          <span id="togglePassword" style="position: absolute; right: 15px; top: 30px; cursor: pointer; color: gray; font-size: 18px;">👁️</span>
         </div>
 
         <div class="password-rules">
@@ -211,6 +214,20 @@ p{
       window.location.href = "login.html"
 
     })
+
+
+    const password = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
+
+    togglePassword.addEventListener("click", () => {
+    if (password.type === "password") {
+        password.type = "text";
+        togglePassword.innerText = "⚠️";
+    } else {
+        password.type = "password";
+        togglePassword.innerText = "👁️";
+    }
+});
 
     // localStorage.clear();
 </script>
